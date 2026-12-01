@@ -9,7 +9,8 @@
   <title>Campaign Tally Sheet — Field Data Entry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <meta name="description" content="Campaign Tally Sheet and Microplan Pro - field data entry, coverage tracking and workbook export." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <meta name="description" content="Campaign Tally Sheet and Microplan by gB - field data entry, coverage tracking and workbook export." />
   <meta name="apple-mobile-web-app-title" content="Campaign Tally" />
   <meta name="format-detection" content="telephone=no" />
   <script>
@@ -26,12 +27,13 @@
      scrolling / typing, and relax their period slightly, so scrolling and typing stay smooth. */
   (function(){
     var si=window.setInterval.bind(window),busy=0,now=function(){return performance.now()};
+    var LOW=((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)?1.8:1.3;
     function mark(){busy=now()+260}
     ['scroll','touchmove','wheel','keydown','input'].forEach(function(t){window.addEventListener(t,mark,{passive:true,capture:true})});
     window.setInterval=function(fn,ms){
       if(typeof fn!=='function'||!(ms<4000))return si.apply(window,arguments);
       var extra=Array.prototype.slice.call(arguments,2);
-      return si(function(){if(document.hidden||now()<busy)return;fn.apply(this,extra)},Math.round(Math.max(ms,500)*1.3));
+      return si(function(){if(document.hidden||now()<busy)return;fn.apply(this,extra)},Math.round(Math.max(ms,500)*LOW));
     };
   })();
   </script>
@@ -2564,9 +2566,9 @@ window.MPL=(function(){
   <!-- ========================================================================
        STICKY BOTTOM ACTION BAR (HIDDEN ON RECORDS TAB)
        ======================================================================== -->
-  <footer class="bottom-bar" id="bottomActionBar" data-open="1">
+  <footer class="bottom-bar" id="bottomActionBar" data-open="0">
     <div class="bottom-bar-inner">
-      <button type="button" class="ab-toggle" id="abToggle" aria-expanded="true" aria-controls="abActions" title="Show / hide actions" aria-label="Show or hide actions">
+      <button type="button" class="ab-toggle" id="abToggle" aria-expanded="false" aria-controls="abActions" title="Show / hide actions" aria-label="Show or hide actions">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-save" d="M5 4h11l3 3v13H5z"/><path class="i-save" d="M8 4v5h7V4"/><path class="i-save" d="M8 20v-6h8v6"/><path class="i-chev" d="M15 6l-6 6 6 6"/></svg>
       </button>
       <div class="ab-actions" id="abActions">
@@ -9131,7 +9133,7 @@ html.pro-pinned .ps-pin{background:var(--primary-light);color:var(--primary)}
 <aside id="proSide" aria-label="Main navigation" aria-hidden="true">
   <div class="ps-head">
     <div class="ps-logo" aria-hidden="true">MP</div>
-    <div class="ps-id"><b>Microplan Pro</b><span id="psSub">Campaign</span></div>
+    <div class="ps-id"><b>Microplan by gB</b><span id="psSub">Campaign</span></div>
     <div class="ps-hact">
       <button type="button" class="ps-pin" id="psPin" aria-label="Pin sidebar open" title="Pin sidebar / auto-minimize"><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button>
       <button type="button" class="ps-x" id="psClose" aria-label="Minimize menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -9152,9 +9154,9 @@ html.pro-pinned .ps-pin{background:var(--primary-light);color:var(--primary)}
       <button type="button" class="ps-item" data-go="setup" data-tip="Campaign and UC Profile" style="--i:1">
         <span class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" transform="translate(1.2 1.2) scale(.9)"/></svg><span class="ps-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></span>
         <span class="ps-tx"><small>Profile</small><span class="ps-t">Campaign and UC Profile</span></span></button>
-      <div role="button" tabindex="0" class="ps-item" data-go="tally" data-group="tally" data-tip="Tally Sheet Entry" style="--i:2">
+      <div role="button" tabindex="0" class="ps-item" data-go="tally" data-group="tally" data-tip="Tally Sheet Data Entry" style="--i:2">
         <span class="ps-ic"><svg viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h5"/></svg><span class="ps-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></span></span>
-        <span class="ps-tx"><small>47-Col Entry</small><span class="ps-t">Tally Sheet Entry</span></span><span class="ps-badge" id="psTallyCount">0</span><button type="button" class="ps-chev" data-tog="tally" aria-label="Toggle Tally steps" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+        <span class="ps-tx"><small>MT / FT / TT</small><span class="ps-t">Tally Sheet Data Entry</span></span><span class="ps-badge" id="psTallyCount">0</span><button type="button" class="ps-chev" data-tog="tally" aria-label="Toggle Tally steps" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
       <div class="ps-sub" id="psTallySub">
         <button type="button" data-go="tab:admin"><span class="ps-step-dot">1</span><span class="ps-step-lbl">Admin &amp; Team</span><span class="ps-step-meta"></span></button>
         <button type="button" data-go="tab:hh"><span class="ps-step-dot">2</span><span class="ps-step-lbl">HH &amp; MMP</span><span class="ps-step-meta"></span></button>
@@ -9303,7 +9305,7 @@ html.pro-pinned .ps-pin{background:var(--primary-light);color:var(--primary)}
   },{passive:true});
 
   /* ---------- actions & interactive accordion ---------- */
-  var FREE={setup:1,settings:1,theme:1,ai:1};
+  var FREE={setup:1,settings:1,theme:1,ai:1,hub:1,import:1,fn:1};
   var openGroup=null,manualGroup,lastScreen='';
   function syncGroups(sc){
     if(sc!==lastScreen){lastScreen=sc;manualGroup=undefined}
@@ -9386,7 +9388,7 @@ html.pro-pinned .ps-pin{background:var(--primary-light);color:var(--primary)}
   var JUMPS=[
     ['Dashboard','Campaign overview & all sections','home','home overview dashboard'],
     ['Campaign and UC Profile','Name, location, team & dates','setup','settings edit details profile uc'],
-    ['Tally Sheet Entry','MT / FT / TT data entry','tally','tally entry'],
+    ['Tally Sheet Data Entry','MT / FT / TT Data Entry','tally','tally entry'],
     ['1. Admin & Team','Tally sheet · step 1','tab:admin','admin team district uc'],
     ['2. HH & MMP','Tally sheet · step 2','tab:hh','household mmp'],
     ['3. Coverage','Tally sheet · step 3 (D1–D3 & catch-up)','tab:coverage','coverage day catchup'],
@@ -9447,7 +9449,7 @@ html.pro-pinned .ps-pin{background:var(--primary-light);color:var(--primary)}
   }
   function openHub(){buildHub();hub.classList.add('open');hub.setAttribute('aria-hidden','false')}
   function closeHub(){hub.classList.remove('open');hub.setAttribute('aria-hidden','true')}
-  $('ptExport').addEventListener('click',function(){if(!ready()){toast('Please complete Campaign and UC Profile first');return}openHub()});
+  $('ptExport').addEventListener('click',function(){openHub()});
   $('pmHubX').addEventListener('click',closeHub);
   hub.addEventListener('click',function(e){if(e.target===hub){closeHub();return}var r=e.target.closest('.pm-row');if(r)run(r.dataset.a)});
 
@@ -9524,10 +9526,10 @@ html.pro-pinned .ps-pin{background:var(--primary-light);color:var(--primary)}
 
     var ctxEl=$('ptCtx');
     if(ctxEl){
-      var ctxTitles={home:'Dashboard',setup:'Campaign and UC Profile',tally:'Tally Sheet Entry',hamlets:'Hamlets Microplan'};
+      var ctxTitles={home:'Dashboard',setup:'Campaign and UC Profile',tally:'Tally Sheet Data Entry',hamlets:'Hamlets Microplan'};
       var ctxB=ctxEl.querySelector('strong'),ctxS=$('ptCtxSub');
-      if(ctxB)ctxB.textContent=ctxTitles[sc]||'Microplan Pro';
-      if(ctxS)ctxS.textContent=[raw.name,raw.uc].filter(Boolean).join(' · ');
+      if(ctxB)ctxB.textContent=ctxTitles[sc]||'Microplan by gB';
+      if(ctxS)ctxS.textContent=(sc==='tally')?'MT / FT / TT Data Entry':[raw.name,raw.uc].filter(Boolean).join(' · ');
     }
 
     var tIdx=TAB_ORDER.indexOf(t);
@@ -9768,6 +9770,38 @@ body{overscroll-behavior-y:none}
 img,svg{max-width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.mp-menu-btn,.theme-open-btn,#proSide,#mpDrawer{display:none!important}}
+
+/* ===== Top bar: title with sub-line ===== */
+.pt-ctx{flex-direction:column!important;align-items:flex-start!important;gap:1px!important;justify-content:center}
+.pt-ctx strong{font-size:.98rem!important;line-height:1.15}
+.pt-ctx span{display:block!important;font-size:.7rem!important;font-weight:600;line-height:1.15;max-width:100%}
+.pt-ctx span:empty{display:none!important}
+@media (max-width:560px){.pt-ctx span{display:block!important}.pt-ctx span:empty{display:none!important}}
+
+/* ===== Gemini-style colour halo on the main buttons ===== */
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes gRim{to{--ga:360deg}}
+@keyframes gHalo{0%,100%{box-shadow:0 0 14px -2px rgba(66,133,244,.55),0 0 26px -6px rgba(155,114,203,.35)}
+  33%{box-shadow:0 0 14px -2px rgba(155,114,203,.55),0 0 26px -6px rgba(217,101,112,.35)}
+  66%{box-shadow:0 0 14px -2px rgba(217,101,112,.55),0 0 26px -6px rgba(249,171,0,.30)}}
+@keyframes gSheen{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.bottom-bar .btn-primary,.cc-continue-btn,.home-btn--primary,.mpg-ai-btn,.ab-toggle,.pt-ai{
+  border:2px solid transparent!important;
+  background:var(--aur,linear-gradient(120deg,#4285F4,#9B72CB,#D96570)) padding-box,
+    conic-gradient(from var(--ga),#4285F4,#9B72CB,#D96570,#F9AB00,#34A853,#4285F4) border-box!important;
+  animation:gRim 5s linear infinite,gHalo 6s ease-in-out infinite}
+.ab-toggle{animation-duration:5s,6s}
+.pt-ai{background:linear-gradient(var(--t-input,var(--bg-card)),var(--t-input,var(--bg-card))) padding-box,
+    conic-gradient(from var(--ga),#4285F4,#9B72CB,#D96570,#F9AB00,#34A853,#4285F4) border-box!important}
+.cc-continue-btn:disabled{animation:none;background:#94a3b8!important;border-color:transparent!important;box-shadow:none}
+.bottom-bar[data-open="1"] .ab-toggle{background:var(--bg-card,#fff) padding-box,conic-gradient(from var(--ga),#4285F4,#9B72CB,#D96570,#F9AB00,#34A853,#4285F4) border-box!important;color:var(--t-strong,var(--text-main))}
+/* soft multicolour sheen on every other button while pressed */
+.btn:not(.btn-primary):active,.home-btn:active,.badge-btn:active{background-image:linear-gradient(110deg,transparent 20%,rgba(66,133,244,.22) 40%,rgba(155,114,203,.22) 55%,rgba(217,101,112,.22) 70%,transparent 85%);background-size:200% 100%;animation:gSheen .55s ease-out 1}
+.btn:active,.home-btn:active,.tab-btn:active,.yn-btn:active,.day-pill:active,.cc-choice-btn:active{transform:scale(.965)}
+@media (hover:hover){.home-btn:hover,.btn:hover{transform:translateY(-1px)}}
+@media (max-width:430px){.pt-ctx strong{font-size:.9rem!important}#ptExport{padding:0 11px!important;font-size:.8rem!important;display:inline-flex!important;align-items:center;justify-content:center}#proTop{gap:5px!important}.pt-jump{padding:0 11px!important}}
+/* Records list: skip rendering off-screen cards */
+.record-item{content-visibility:auto;contain-intrinsic-size:auto 150px}
 </style>
 
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
@@ -11131,8 +11165,7 @@ html.pro-on #hamletsApp{height:calc(100vh - var(--pro-top))!important;height:cal
     bar.dataset.open=o?'1':'0';t.setAttribute('aria-expanded',String(o));root.classList.toggle('ab-open',o);
     if(save){try{localStorage.setItem(KEY,o?'1':'0')}catch(e){}}
   }
-  var sv=null;try{sv=localStorage.getItem(KEY)}catch(e){}
-  set(sv!=='0',false);
+  set(false,false);   /* always starts folded into the round icon; tap it (or reach the end of the page) to open */
   t.addEventListener('click',function(){set(bar.dataset.open!=='1',true)});
   // after Save / Save + Next the capsule folds away (not remembered) so the form stays clear
   bar.querySelector('.ab-actions').addEventListener('click',function(e){
