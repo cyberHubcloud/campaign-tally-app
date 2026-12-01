@@ -10995,6 +10995,12 @@ html[data-nav="sidebar"] #tallyApp .bottom-bar{left:calc(var(--rail-w,0px) + 12p
 #cdpScreen input[type="date"].cdp-in{font-size:.9rem;padding:8px 10px}
 @media(max-width:440px) and (min-width:330px){#cdpScreen .cdp-two{grid-template-columns:1fr 1fr}}
 @media(max-height:640px){#cdpScreen{padding-top:8px}#cdpScreen .cdp-sub{display:none}#cdpScreen .cdp-card{padding:12px}#cdpScreen .cdp-f{margin-top:8px}}
+
+/* ===== Top bar: keep it below the phone status bar / notch (installed app) so the drawer & buttons are tappable ===== */
+html.pro-on{--pro-top:calc(56px + env(safe-area-inset-top,0px))!important}
+#proTop{padding-top:env(safe-area-inset-top,0px)!important;
+  padding-left:max(12px,env(safe-area-inset-left,0px))!important;padding-right:max(12px,env(safe-area-inset-right,0px))!important}
+html.pro-on #hamletsApp{height:calc(100vh - var(--pro-top))!important;height:calc(100dvh - var(--pro-top))!important}
 </style>
 <script id="ab-capsule-js">
 (function(){
